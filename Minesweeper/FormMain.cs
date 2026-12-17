@@ -29,6 +29,23 @@
         {
             InitializeComponent();
 
+            this.BackColor = Color.FromArgb(24, 27, 35);
+            this.ForeColor = Color.White;
+            this.Font = new Font("Segoe UI", 10, FontStyle.Regular);
+            this.StartPosition = FormStartPosition.CenterParent;
+
+            btnReset.BackColor = Color.FromArgb(55, 110, 190);
+            btnReset.ForeColor = Color.White;
+            btnReset.FlatStyle = FlatStyle.Flat;
+            btnReset.FlatAppearance.BorderSize = 0;
+            btnReset.Font = new Font("Segoe UI", 9, FontStyle.Bold);
+
+            btnBackMenu.BackColor = Color.FromArgb(48, 54, 68);
+            btnBackMenu.ForeColor = Color.White;
+            btnBackMenu.FlatStyle = FlatStyle.Flat;
+            btnBackMenu.FlatAppearance.BorderSize = 0;
+            btnBackMenu.Font = new Font("Segoe UI",9,FontStyle.Bold);
+
             Rows = rows;
             Columns = columns;
             MinesCount = minesCount;
@@ -55,12 +72,16 @@
 
             this.ClientSize = new Size(fieldWidth + sideSpace, fieldHeight + topSpace + btnBackMenu.Height + 15);
 
+
             lblMinesLeft.Location = new Point(10, 10);
             btnBackMenu.Location = new Point(10,fieldHeight + 65);
             lblTimer.Location = new Point(fieldWidth - lblTimer.Width + 10, fieldHeight + 65);
             btnReset.Location = new Point(fieldWidth - btnReset.Width - 10, 5);
 
-            
+            lblMinesLeft.ForeColor = Color.FromArgb(100, 180, 255);
+            lblMinesLeft.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+            lblTimer.ForeColor = Color.FromArgb(100, 220, 180);
+            lblTimer.Font = new Font("Segoe UI",14,FontStyle.Bold);
         }
 
         private void btnBackMenu_Click(object sender, EventArgs e)
@@ -110,6 +131,14 @@
                 for (int col = 0; col < Columns; col++)
                 {
                     Button btn = new Button();
+                    btn.BackColor = Color.FromArgb(48, 54, 68);
+                    btn.ForeColor = Color.White;
+                    btn.FlatStyle = FlatStyle.Flat;
+                    btn.UseVisualStyleBackColor = false;
+                    btn.FlatAppearance.BorderColor = Color.FromArgb(65, 75, 95);
+                    btn.FlatAppearance.BorderSize = 1;
+                    btn.Font = new Font("Segoe UI", 12, FontStyle.Bold);
+                    btn.Cursor = Cursors.Hand;
                     btn.Width = cellSize;
                     btn.Height = cellSize;
                     btn.Left = col * cellSize + 10;
@@ -274,13 +303,29 @@
 
             revealed[row, col] = true;
             Button btn = buttons[row, col];
-            btn.Enabled = false;
+            btn.UseVisualStyleBackColor = false;
+            btn.BackColor = Color.FromArgb(35, 40, 52);
+            btn.FlatAppearance.BorderColor = Color.FromArgb(45,52,68);
 
             openedCells++;
             int count = adjacentMines[row, col];
             if (count > 0)
             {
                 btn.Text = count.ToString();
+                switch (count)
+                {
+                    case 1: btn.ForeColor = Color.FromArgb(80, 160, 255); break;
+                    case 2: btn.ForeColor = Color.FromArgb(80, 200, 130); break;
+                    case 3: btn.ForeColor = Color.FromArgb(255, 100, 100); break;
+                    case 4: btn.ForeColor = Color.FromArgb(160, 120, 255); break;
+                    case 5: btn.ForeColor = Color.FromArgb(220, 100, 150); break;
+                    case 6: btn.ForeColor = Color.FromArgb(70, 200, 210); break;
+                    case 7: btn.ForeColor = Color.White; break;
+                    case 8: btn.ForeColor = Color.Gray; break;
+                }
+                btn.BackColor = Color.FromArgb(35, 40, 52);
+                btn.UseVisualStyleBackColor = false;
+
                 return;
             }
 
